@@ -1,0 +1,4 @@
+#!/bin/bash
+
+bt-adapter ${MAC:+-a $MAC} --set Discoverable 1
+bt-adapter ${MAC:+-a $MAC} --set Pairable 1

@@ -1,0 +1,15 @@
+#!/command/with-contenv bash
+
+cat << EOF > /etc/bluetooth/main.conf
+[General]
+Name = ${NAME}
+Class = 0x240404
+DiscoverableTimeout = ${TIMEOUT}
+PairableTimeout = ${TIMEOUT}
+JustWorksRepairing = always
+
+[Policy]
+AutoEnable = true
+EOF
+
+exec bluetoothd -n

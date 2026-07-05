@@ -1,0 +1,3 @@
+#!/command/with-contenv bash
+
+exec webhook -hooks /hooks.json -port ${PORT}
