@@ -4,8 +4,8 @@ while ! bluetoothctl show >/dev/null 2>&1; do
     sleep 0.1
 done
 
-bt-adapter ${MAC:+-a $MAC} --set Powered 1
-bt-adapter ${MAC:+-a $MAC} --set Discoverable 0
-bt-adapter ${MAC:+-a $MAC} --set Pairable 0
+if [ -n "${NAME}" ]; then
+    bt-adapter ${MAC:+-a $MAC} --set Alias "${NAME}"
+fi
 
 exec bt-agent --capability=NoInputNoOutput

@@ -50,9 +50,9 @@ curl http://localhost:2137/hooks/pair
 
 ## Configuration
 
-| Variable  | Value   | Default   | Explanation                                                                       |
-|-----------|---------|-----------|-----------------------------------------------------------------------------------|
-| `NAME`    | String  | `Speaker` | The broadcasted name of the Bluetooth device.                                     |
-| `TIMEOUT` | Numeric | `120`     | The time (in seconds) that discovery and pairing stay active before shutting off. |
-| `PORT`    | Numeric | `2137`    | The HTTP port that the webhook process listens on for pairing events.             |
-| `MAC`     | String  |           | Hardware MAC address of the Bluetooth controller if you have multiple adapters.   |
+| Variable  | Value   | Default | Explanation                                                                       |
+|-----------|---------|---------|-----------------------------------------------------------------------------------|
+| `NAME`    | String  |         | The broadcasted name of the Bluetooth device.                                     |
+| `TIMEOUT` | Numeric | `120`   | The time (in seconds) that discovery and pairing stay active before shutting off. |
+| `PORT`    | Numeric | `2137`  | The HTTP port that the webhook process listens on for pairing events.             |
+| `MAC`     | String  |         | Hardware MAC address of the Bluetooth controller if you have multiple adapters.   |
