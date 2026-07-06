@@ -11,8 +11,6 @@ services:
     container_name: bluez-speaker
     network_mode: host
     environment:
-      - PUID=1000
-      - PGID=1000
       - DBUS_SYSTEM_BUS_ADDRESS=unix:path=/var/run/dbus/system_bus_socket
     cap_add:
       - NET_ADMIN
