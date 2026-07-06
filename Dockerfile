@@ -20,6 +20,7 @@ RUN wget -qO /tmp/s6-overlay-noarch.tar.xz "https://github.com/just-containers/s
     tar -C / -Jxpf /tmp/s6-overlay-noarch.tar.xz && \
     if [ "$TARGETARCH" = "amd64" ]; then S6_ARCH="x86_64"; \
     elif [ "$TARGETARCH" = "arm64" ]; then S6_ARCH="aarch64"; \
+    elif [ "$TARGETARCH" = "arm" ]; then S6_ARCH="armhf"; \
     else S6_ARCH="$TARGETARCH"; fi && \
     wget -qO /tmp/s6-overlay-${S6_ARCH}.tar.xz "https://github.com/just-containers/s6-overlay/releases/download/v${S6_OVERLAY_VERSION}/s6-overlay-${S6_ARCH}.tar.xz" && \
     tar -C / -Jxpf /tmp/s6-overlay-${S6_ARCH}.tar.xz && \
