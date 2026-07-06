@@ -42,6 +42,13 @@ services:
 
 ## Usage
 
+You'll most likely need to disable your host bluetooth service
+
+```sh
+systemctl disable --now bluetooth
+systemctl mask --now bluetooth
+```
+
 To enable pairing, make an HTTP request to `$PORT/hooks/pair`, e.g.
 
 ```sh
