@@ -1,25 +1,3 @@
 #!/command/with-contenv bash
 
-cat << EOF > /etc/bluetooth/main.conf
-[General]
-Class = 0x240404
-EOF
-
-if [ -n "${NAME}" ]; then
-    echo "Name = ${NAME}" >> /etc/bluetooth/main.conf
-fi
-
-if [ -n "${TIMEOUT}" ]; then
-    echo "DiscoverableTimeout = ${TIMEOUT}" >> /etc/bluetooth/main.conf
-    echo "PairableTimeout = ${TIMEOUT}" >> /etc/bluetooth/main.conf
-fi
-
-cat << EOF >> /etc/bluetooth/main.conf
-JustWorksRepairing = always
-NameResolving = false
-
-[Policy]
-AutoEnable = true
-EOF
-
 exec bluetoothd -n
