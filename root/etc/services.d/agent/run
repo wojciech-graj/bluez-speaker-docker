@@ -1,7 +1,13 @@
 #!/command/with-contenv bash
 
-while ! bluetoothctl show >/dev/null 2>&1; do
-    sleep 0.1
+if [ -n "$MAC" ]; then
+    MATCH_PATTERN="$MAC"
+else
+    MATCH_PATTERN="[0-9a-fA-F]\{2\}:[0-9a-fA-F]\{2\}:"
+fi
+
+while ! bt-adapter -l 2>/dev/null | grep -q "$MATCH_PATTERN"; do
+    sleep 0.5
 done
 
 if [ -n "${NAME}" ]; then
