@@ -2,7 +2,7 @@ name: Publish to Docker Hub
 
 on:
   schedule:
-    - cron: '0 0 * * 0'
+    - cron: '0 0 1 * *'
   push:
     tags:
       - 'v*.*.*'
